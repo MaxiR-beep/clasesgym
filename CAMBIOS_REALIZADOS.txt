@@ -1,0 +1,48 @@
+✅ CAMBIOS REALIZADOS AL FORMULARIO
+
+📝 RESUMEN DE MODIFICACIONES:
+
+1. ✅ CAMPOS OBLIGATORIOS ÚNICAMENTE:
+   - Nombre * (obligatorio)
+   - DNI * (obligatorio - NUEVO CAMPO)
+
+2. ✅ CAMPOS OPCIONALES (sin asterisco):
+   - Email (opcional)
+   - Teléfono (opcional)
+   - ¿Cuál es tu objetivo principal al entrenar? (opcional)
+   - ¿Cuántos días a la semana podés comprometerte a entrenar? (opcional)
+   - ¿Tenés alguna lesión actual o pasada? (opcional)
+   - ¿Cuál es tu nivel de experiencia? (opcional)
+   - ¿Qué tipo de entrenamiento preferís? (opcional)
+   - ¿Tenés alguna condición médica? (opcional)
+   - ¿Cómo describirías tu nivel de actividad diaria? (opcional)
+   - ¿Cuál es tu disponibilidad horaria? (opcional)
+   - ¿Qué resultados en 3 meses? (opcional)
+   - ¿Qué te ha dificultado? (opcional)
+   - ¿Preferencias alimentarias? (opcional)
+   - ¿Qué te motiva a empezar? (opcional)
+
+3. ✅ CAMBIOS EN LA BASE DE DATOS:
+   - Se agregó campo DNI a la tabla
+   - El servidor ahora guarda el DNI
+
+4. ✅ CAMBIOS EN PANEL ADMIN:
+   - Tabla ahora muestra columna DNI
+   - Detalles de respuesta incluyen DNI
+   - Email y Teléfono muestran "No proporcionado" si están vacíos
+
+📋 ARCHIVOS MODIFICADOS:
+- index.html ✓
+- admin.html ✓
+- server.js ✓
+
+⚙️ IMPORTANTE:
+Si ya ejecutaste npm start antes, necesitas:
+1. Presionar Ctrl + C para detener el servidor
+2. Descargar y reemplazar los 3 archivos modificados
+3. Ejecutar nuevamente: npm start
+
+La próxima vez que alguien envíe el formulario sin completar los campos opcionales,
+se guardará correctamente sin error.
+
+✨ ¡Listo! Todos los cambios están realizados.

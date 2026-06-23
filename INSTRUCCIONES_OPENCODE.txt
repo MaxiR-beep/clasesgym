@@ -1,0 +1,196 @@
+# 🚀 GUÍA RÁPIDA - ESPARTA FTC EN OPENCODE
+
+## 📦 ARCHIVOS QUE NECESITAS DESCARGAR
+
+```
+├── index.html          ← Sitio principal
+├── admin.html          ← Panel administrativo
+├── server.js           ← Servidor backend
+├── package.json        ← Dependencias
+├── logo.png            ← Logo de Esparta
+├── .gitignore          ← Configuración git
+└── README.md           ← Documentación completa
+```
+
+---
+
+## ✅ PASO 1: PREPARAR EN OPENCODE
+
+1. **Abre OpenCode**
+2. **Crea una nueva carpeta** llamada: `esparta-ftc`
+3. **Descarga TODOS los archivos** de arriba
+4. **Copia todos en la carpeta** `esparta-ftc`
+
+La carpeta debe quedar así:
+```
+esparta-ftc/
+├── index.html
+├── admin.html
+├── server.js
+├── package.json
+├── logo.png
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🔧 PASO 2: INSTALAR DEPENDENCIAS
+
+Abre la **Terminal** en OpenCode (Ctrl + ` o Ver > Terminal)
+
+Ejecuta:
+```bash
+npm install
+```
+
+**Espera a que termine** (puede tomar 1-2 minutos)
+
+Verás mensajes como:
+```
+added 50 packages in 1m
+```
+
+---
+
+## 🚀 PASO 3: INICIAR EL SERVIDOR
+
+En la misma terminal, ejecuta:
+```bash
+npm start
+```
+
+Deberías ver:
+```
+🏋️ Servidor ejecutándose en http://localhost:3000
+📝 Formulario: http://localhost:3000
+🔐 Admin: http://localhost:3000/admin.html
+```
+
+---
+
+## 🌐 PASO 4: ABRIR EN NAVEGADOR
+
+Abre tu navegador web y ve a:
+
+### Sitio Principal
+```
+http://localhost:3000
+```
+
+### Panel Admin (ver respuestas)
+```
+http://localhost:3000/admin.html
+```
+
+---
+
+## ✨ ¿QUÉ VAS A VER?
+
+### En http://localhost:3000
+- ✅ Logo de Esparta en la esquina superior izquierda
+- ✅ Home con información de Samantha
+- ✅ 3 botones de navegación (Inicio, Evaluación, Contacto)
+- ✅ Formulario con 12 preguntas
+- ✅ Página de contacto con mapa
+
+### En http://localhost:3000/admin.html
+- ✅ Tabla con todas las respuestas
+- ✅ Búsqueda por nombre, email, teléfono
+- ✅ Ver detalles de cada respuesta
+- ✅ Eliminar respuestas
+- ✅ Descargar como CSV
+
+---
+
+## ⚠️ SI ALGO NO FUNCIONA
+
+### "npm: command not found"
+❌ Node.js no está instalado
+✅ Descárgalo de: https://nodejs.org/
+✅ Reinicia OpenCode después
+
+### "Port 3000 already in use"
+❌ Otro programa usa el puerto 3000
+✅ Cierra otros programas
+✅ O edita `server.js` línea 10 y cambia `const PORT = 3000` a otro número (ej: 3001)
+
+### "Cannot GET /"
+❌ El servidor no está ejecutándose
+✅ Ejecuta nuevamente: `npm start`
+
+### Las respuestas no se guardan
+❌ El servidor no está corriendo en el navegador correcto
+✅ Verifica que estés en http://localhost:3000
+✅ Abre la consola (F12) para ver errores
+
+---
+
+## 📝 PARA CAMBIAR INFORMACIÓN
+
+### Cambiar teléfono o dirección
+1. Abre `index.html`
+2. Busca: "Calle Libertador casi Buenos Aires" 
+3. Cambia a tu información
+4. Guarda (Ctrl + S)
+5. Recarga el navegador (F5)
+
+### Cambiar colores (Negro, Rojo, Azul)
+1. Abre `index.html`
+2. Busca: `:root {` en los estilos
+3. Cambia los valores HEX
+4. Guarda y recarga
+
+### Agregar más preguntas
+1. Abre `index.html`
+2. Busca: `<!-- Preguntas -->`
+3. Duplica un bloque `<div class="form-group">` y cambia el texto
+
+---
+
+## 💾 CÓMO GUARDAR LAS RESPUESTAS
+
+Las respuestas se guardan automáticamente en `evaluaciones.db`
+
+Para hacer backup:
+1. En la carpeta `esparta-ftc` verás un archivo `evaluaciones.db`
+2. Descárgalo y guárdalo en un lugar seguro
+
+Para exportar a Excel:
+1. Ve al Panel Admin
+2. Haz click en "📥 Descargar CSV"
+3. Se descargará un archivo que puedes abrir en Excel
+
+---
+
+## 🛑 DETENER EL SERVIDOR
+
+En la terminal, presiona: **Ctrl + C**
+
+Verás:
+```
+^C
+```
+
+El servidor se detendrá.
+
+---
+
+## 🎯 RESUMEN RÁPIDO
+
+| Acción | Comando |
+|--------|---------|
+| Instalar dependencias | `npm install` |
+| Iniciar servidor | `npm start` |
+| Detener servidor | `Ctrl + C` |
+| Sitio web | http://localhost:3000 |
+| Panel admin | http://localhost:3000/admin.html |
+
+---
+
+## ✅ ¡LISTO!
+
+Tu sitio web de Esparta FTC está listo para usar. 💪
+
+Si necesitas ayuda, contacta a Samantha:
+📱 (+54) 3786 463985

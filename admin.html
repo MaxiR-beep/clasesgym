@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin - Esparta FTC</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a1a;
+            --secondary-color: #dc143c;
+            --accent-color: #0066cc;
+            --light-color: #f5f5f5;
+            --text-color: #333;
+            --danger-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-color);
+            color: var(--text-color);
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-admin {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-admin img {
+            height: 60px;
+            width: auto;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+
+        .header-info {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem 1.5rem;
+            border-radius: 5px;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .stat-box p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .stat-box .number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            margin-top: 0.5rem;
+        }
+
+        .controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+            transform: translateY(-2px);
+            box-shadow: 0 3px 10px rgba(0, 102, 204, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            color: white;
+        }
+
+        th {
+            padding: 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafafa;
+        }
+
+        .fecha {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-view {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #0052a3;
+        }
+
+        .btn-delete {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            width: 90%;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 1rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--danger-color);
+        }
+
+        .detail-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            background: var(--light-color);
+            padding: 1rem;
+            border-radius: 5px;
+            border-left: 3px solid var(--accent-color);
+            word-wrap: break-word;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: #999;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--accent-color);
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border: 1px solid #f5c6cb;
+        }
+
+        .search-box {
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.7rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .card-mobile {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 1rem;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.5rem;
+            }
+
+            .header-info {
+                width: 100%;
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .controls .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .stat-box {
+                text-align: center;
+            }
+
+            th, td {
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+
+            .btn-small {
+                padding: 0.5rem 0.7rem;
+                font-size: 0.75rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1rem;
+                margin: 1rem;
+            }
+
+        .qr-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .qr-section span {
+            font-size: 0.8rem;
+            color: #aaa;
+        }
+
+        .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                font-size: 16px;
+            }
+
+            /* Tabla responsive con scroll horizontal */
+            .table-container {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 600px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo-admin img {
+                height: 40px;
+            }
+
+            .stat-box .number {
+                font-size: 1.4rem;
+            }
+
+            .detail-value {
+                font-size: 0.9rem;
+                padding: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <header>
+            <div>
+                <div class="logo-admin">
+                    <img src="logo.png" alt="Esparta FTC Logo">
+                    <div>
+                        <h1>🔐 Panel Administrativo</h1>
+                        <p>Esparta FTC - Respuestas de Evaluación</p>
+                    </div>
+                </div>
+            </div>
+            <div class="header-info">
+                <div class="stat-box">
+                    <p>Total de Respuestas</p>
+                    <div class="number" id="totalRespuestas">0</div>
+                </div>
+                <div class="controls">
+                    <button class="btn btn-success" onclick="descargarCSV()">📥 Descargar CSV</button>
+                    <button class="btn btn-primary" onclick="recargarDatos()">🔄 Recargar</button>
+                </div>
+            </div>
+            <div class="qr-section">
+                <div id="qrcode"></div>
+                <span>Escanéá desde tu celular</span>
+            </div>
+        </header>
+
+        <div id="errorMessage" class="error" style="display: none;"></div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Buscar por nombre, email o teléfono..." onkeyup="buscar()">
+        </div>
+
+        <div class="table-container">
+            <div id="loadingMessage" class="loading" style="display: none;">
+                ⏳ Cargando respuestas...
+            </div>
+            <table id="tablaDatos">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>DNI</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody">
+                </tbody>
+            </table>
+            <div id="noData" class="no-data" style="display: none;">
+                No hay respuestas todavía
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para ver detalles -->
+    <div id="detallesModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Detalles de la Evaluación</h2>
+                <button class="close-btn" onclick="cerrarModal()">&times;</button>
+            </div>
+            <div id="detallesContenido"></div>
+            <button class="btn btn-danger" style="width: 100%; margin-top: 1rem;" onclick="eliminarRespuesta()">
+                🗑️ Eliminar Respuesta
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let todasLasRespuestas = [];
+        let respuestaActual = null;
+
+        // Cargar datos al iniciar
+        document.addEventListener('DOMContentLoaded', () => {
+            recargarDatos();
+            setTimeout(conectarSSE, 1000);
+            const url = window.location.origin;
+            new QRCode(document.getElementById('qrcode'), {
+                text: url,
+                width: 80,
+                height: 80,
+                colorDark: '#ffffff',
+                colorLight: 'transparent',
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        });
+
+        async function recargarDatos() {
+            const loadingMsg = document.getElementById('loadingMessage');
+            const tbody = document.getElementById('tbody');
+            const noData = document.getElementById('noData');
+            const errorMsg = document.getElementById('errorMessage');
+
+            loadingMsg.style.display = 'block';
+            tbody.innerHTML = '';
+            noData.style.display = 'none';
+            errorMsg.style.display = 'none';
+
+            try {
+                const response = await fetch('/api/respuestas');
+                
+                if (!response.ok) {
+                    throw new Error(`Error ${response.status}: ${response.statusText}`);
+                }
+
+                todasLasRespuestas = await response.json();
+                loadingMsg.style.display = 'none';
+
+                document.getElementById('totalRespuestas').textContent = todasLasRespuestas.length;
+
+                if (todasLasRespuestas.length === 0) {
+                    noData.style.display = 'block';
+                    return;
+                }
+
+                mostrarTabla(todasLasRespuestas);
+            } catch (error) {
+                loadingMsg.style.display = 'none';
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '❌ Error al cargar datos: ' + error.message + '. Asegúrate que el servidor esté ejecutándose.';
+                console.error('Error:', error);
+            }
+        }
+
+        function mostrarTabla(respuestas) {
+            const tbody = document.getElementById('tbody');
+            tbody.innerHTML = '';
+
+            respuestas.forEach(respuesta => {
+                const tr = document.createElement('tr');
+                const fecha = new Date(respuesta.fecha_respuesta).toLocaleDateString('es-AR');
+                
+                tr.innerHTML = `
+                    <td>#${respuesta.id}</td>
+                    <td><strong>${respuesta.nombre}</strong></td>
+                    <td>${respuesta.dni}</td>
+                    <td>${respuesta.email || '-'}</td>
+                    <td>${respuesta.telefono || '-'}</td>
+                    <td class="fecha">${fecha}</td>
+                    <td class="actions">
+                        <button class="btn-small btn-view" onclick="verDetalles(${respuesta.id})">👁️ Ver</button>
+                        <button class="btn-small btn-delete" onclick="confirmarEliminar(${respuesta.id})">🗑️ Eliminar</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function buscar() {
+            const termino = document.getElementById('searchInput').value.toLowerCase();
+            const filtradas = todasLasRespuestas.filter(respuesta => 
+                respuesta.nombre.toLowerCase().includes(termino) ||
+                respuesta.email.toLowerCase().includes(termino) ||
+                respuesta.telefono.includes(termino)
+            );
+            mostrarTabla(filtradas);
+        }
+
+        async function verDetalles(id) {
+            try {
+                const response = await fetch(`/api/respuestas/${id}`);
+                respuestaActual = await response.json();
+
+                const detalles = document.getElementById('detallesContenido');
+                detalles.innerHTML = `
+                    <div class="detail-group">
+                        <div class="detail-label">Datos de Contacto</div>
+                        <div class="detail-value">
+                            <strong>${respuestaActual.nombre}</strong><br>
+                            DNI: ${respuestaActual.dni}<br>
+                            Email: ${respuestaActual.email || 'No proporcionado'}<br>
+                            Teléfono: ${respuestaActual.telefono || 'No proporcionado'}
+                        </div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Cuál es tu objetivo principal al entrenar?</div>
+                        <div class="detail-value">${respuestaActual.objetivo}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Cuántos días a la semana podés comprometerte a entrenar?</div>
+                        <div class="detail-value">${respuestaActual.dias_semana}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Tenés alguna lesión actual o pasada que deba tener en cuenta?</div>
+                        <div class="detail-value">${respuestaActual.lesiones}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Cuál es tu nivel de experiencia en entrenamiento?</div>
+                        <div class="detail-value">${respuestaActual.experiencia}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Qué tipo de entrenamiento preferís o te motiva más?</div>
+                        <div class="detail-value">${respuestaActual.tipo_entrenamiento}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Tenés alguna condición médica que deba conocer?</div>
+                        <div class="detail-value">${respuestaActual.condiciones_medicas}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Cómo describirías tu nivel actual de actividad física diaria?</div>
+                        <div class="detail-value">${respuestaActual.actividad_diaria}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Cuál es tu disponibilidad horaria para entrenar?</div>
+                        <div class="detail-value">${respuestaActual.disponibilidad}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Qué resultados te gustaría ver en los próximos 3 meses?</div>
+                        <div class="detail-value">${respuestaActual.resultados_3meses}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Qué te ha dificultado mantener una rutina de entrenamiento en el pasado?</div>
+                        <div class="detail-value">${respuestaActual.dificultades}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Tenés alguna preferencia alimentaria o restricción?</div>
+                        <div class="detail-value">${respuestaActual.preferencias_alimentarias}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">¿Qué te motiva a empezar ahora?</div>
+                        <div class="detail-value">${respuestaActual.motivacion}</div>
+                    </div>
+
+                    <div class="detail-group">
+                        <div class="detail-label">Fecha de Respuesta</div>
+                        <div class="detail-value">${new Date(respuestaActual.fecha_respuesta).toLocaleString('es-AR')}</div>
+                    </div>
+                `;
+
+                document.getElementById('detallesModal').classList.add('active');
+            } catch (error) {
+                alert('Error al cargar detalles: ' + error.message);
+            }
+        }
+
+        function cerrarModal() {
+            document.getElementById('detallesModal').classList.remove('active');
+            respuestaActual = null;
+        }
+
+        function confirmarEliminar(id) {
+            respuestaActual = { id };
+            if (confirm('¿Estás seguro de que deseas eliminar esta respuesta? Esta acción no se puede deshacer.')) {
+                eliminarRespuesta();
+            }
+        }
+
+        async function eliminarRespuesta() {
+            if (!respuestaActual || !respuestaActual.id) return;
+
+            try {
+                const response = await fetch(`/api/respuestas/${respuestaActual.id}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                
+                if (result.success) {
+                    cerrarModal();
+                    recargarDatos();
+                    alert('✅ Respuesta eliminada correctamente');
+                } else {
+                    alert('❌ Error al eliminar: ' + result.error);
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function descargarCSV() {
+            try {
+                const response = await fetch('/api/descargar-csv');
+                
+                if (!response.ok) {
+                    throw new Error('Error al descargar');
+                }
+
+                const blob = await response.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `respuestas_evaluacion_${new Date().toISOString().split('T')[0]}.csv`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+            } catch (error) {
+                alert('Error al descargar CSV: ' + error.message);
+            }
+        }
+
+        // Cerrar modal al hacer click fuera
+        document.getElementById('detallesModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detallesModal') {
+                cerrarModal();
+            }
+        });
+
+        // Conexión SSE para tiempo real
+        function conectarSSE() {
+            const eventSource = new EventSource('/api/events');
+
+            eventSource.onmessage = function(event) {
+                try {
+                    const data = JSON.parse(event.data);
+                    if (data.tipo === 'nueva' || data.tipo === 'eliminada') {
+                        // Pequeño retraso para asegurar que la BD se actualizó
+                        setTimeout(recargarDatos, 300);
+                    }
+                } catch (e) {
+                    console.error('Error procesando evento SSE:', e);
+                }
+            };
+
+            eventSource.onerror = function() {
+                console.log('Reconectando SSE...');
+                eventSource.close();
+                setTimeout(conectarSSE, 3000);
+            };
+        }
+
+    </script>
+</body>
+</html>

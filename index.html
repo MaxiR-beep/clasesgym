@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esparta FTC - Clases Personalizadas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #1a1a1a;      /* Negro */
+            --secondary-color: #dc143c;    /* Rojo */
+            --accent-color: #0066cc;       /* Azul */
+            --light-color: #f5f5f5;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        /* Header/Navegación */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2a2a2a 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Secciones */
+        section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Home Section */
+        #home {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a1a2e 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero {
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: var(--secondary-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: #a00a2e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: var(--text-color);
+        }
+
+        /* Formulario */
+        #formulario {
+            padding: 4rem 2rem;
+            background: var(--light-color);
+            min-height: 100vh;
+        }
+
+        .form-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 1rem;
+        }
+
+        .form-header h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-header p {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(220, 20, 60, 0.4);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            border: 1px solid #c3e6cb;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contacto */
+        #contacto {
+            padding: 4rem 2rem;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .contacto-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contacto-container h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--secondary-color);
+        }
+
+        .contacto-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .contacto-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contacto-info {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .contacto-info h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contacto-item {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contacto-label {
+            font-weight: bold;
+            color: var(--accent-color);
+            min-width: 100px;
+        }
+
+        .contacto-item p {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .mapa {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 400px;
+            background: #ddd;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            border-top: 3px solid var(--secondary-color);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Botón menú hamburguesa */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            line-height: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+                display: none;
+            }
+
+            nav ul.open {
+                display: flex;
+            }
+
+            nav a {
+                display: block;
+                padding: 0.8rem 1rem;
+                border-top: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            #home {
+                padding: 3rem 1rem;
+            }
+
+            #formulario {
+                padding: 2rem 1rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .form-header h2 {
+                font-size: 1.5rem;
+            }
+
+            #contacto {
+                padding: 2rem 1rem;
+            }
+
+            .contacto-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .mapa {
+                height: 280px;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .cta-button {
+                padding: 0.9rem 1.8rem;
+                font-size: 1rem;
+            }
+
+            input, textarea {
+                font-size: 16px;
+            }
+
+            .submit-btn {
+                padding: 0.9rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+
+            .logo-text {
+                font-size: 1.1rem;
+            }
+
+            .logo img {
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo.png" alt="Esparta FTC Logo">
+                <span class="logo-text">ESPARTA FTC</span>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menú">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#" onclick="mostrarSeccion('home')">Inicio</a></li>
+                    <li><a href="#" onclick="mostrarSeccion('formulario')">Evaluación</a></li>
+                    <li><a href="#" onclick="mostrarSeccion('contacto')">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <div class="container">
+            <div class="hero">
+                <h1>Esparta FTC</h1>
+                <p class="subtitle">Clases Personalizadas</p>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem;">Con Samantha - Profe de Educación Física</p>
+                <button class="cta-button" onclick="mostrarSeccion('formulario')">Comenzar Evaluación</button>
+            </div>
+
+            <div class="info-cards">
+                <div class="card">
+                    <h3>🎯 Personalizado</h3>
+                    <p>Programas de entrenamiento diseñados específicamente para tus objetivos y necesidades.</p>
+                </div>
+                <div class="card">
+                    <h3>💪 Profesional</h3>
+                    <p>Guía experta de Samantha, Profesora de Educación Física con experiencia comprobada.</p>
+                </div>
+                <div class="card">
+                    <h3>📈 Resultados</h3>
+                    <p>Seguimiento detallado de tu progreso y ajustes continuos para máximos resultados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario Section -->
+    <section id="formulario">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Evaluación Inicial</h2>
+                    <p>Cuéntanos sobre ti para personalizar tu entrenamiento</p>
+                </div>
+
+                <div class="success-message" id="successMessage">
+                    ✅ ¡Tu evaluación fue enviada correctamente! Samantha se contactará contigo pronto.
+                </div>
+
+                <form id="formularioEvaluacion" onsubmit="enviarFormulario(event)">
+                    <!-- Datos de contacto -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dni">DNI *</label>
+                            <input type="text" id="dni" name="dni" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                    </div>
+
+                    <!-- Preguntas -->
+                    <div class="form-group">
+                        <label for="objetivo">¿Cuál es tu objetivo principal al entrenar?</label>
+                        <textarea id="objetivo" name="objetivo"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dias_semana">¿Cuántos días a la semana podés comprometerte a entrenar?</label>
+                        <textarea id="dias_semana" name="dias_semana"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lesiones">¿Tenés alguna lesión actual o pasada que deba tener en cuenta?</label>
+                        <textarea id="lesiones" name="lesiones"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experiencia">¿Cuál es tu nivel de experiencia en entrenamiento?</label>
+                        <textarea id="experiencia" name="experiencia"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tipo_entrenamiento">¿Qué tipo de entrenamiento preferís o te motiva más?</label>
+                        <textarea id="tipo_entrenamiento" name="tipo_entrenamiento"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="condiciones_medicas">¿Tenés alguna condición médica que deba conocer?</label>
+                        <textarea id="condiciones_medicas" name="condiciones_medicas"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="actividad_diaria">¿Cómo describirías tu nivel actual de actividad física diaria?</label>
+                        <textarea id="actividad_diaria" name="actividad_diaria"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="disponibilidad">¿Cuál es tu disponibilidad horaria para entrenar?</label>
+                        <textarea id="disponibilidad" name="disponibilidad"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="resultados_3meses">¿Qué resultados te gustaría ver en los próximos 3 meses?</label>
+                        <textarea id="resultados_3meses" name="resultados_3meses"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dificultades">¿Qué te ha dificultado mantener una rutina de entrenamiento en el pasado?</label>
+                        <textarea id="dificultades" name="dificultades"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="preferencias_alimentarias">¿Tenés alguna preferencia alimentaria o restricción?</label>
+                        <textarea id="preferencias_alimentarias" name="preferencias_alimentarias"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motivacion">¿Qué te motiva a empezar ahora?</label>
+                        <textarea id="motivacion" name="motivacion"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">Enviar Evaluación</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto">
+        <div class="contacto-container">
+            <h2>Contacto</h2>
+            <div class="contacto-content">
+                <div class="contacto-info">
+                    <h3>Esparta FTC</h3>
+                    
+                    <div class="contacto-item">
+                        <span class="contacto-label">👤 Profesora:</span>
+                        <p>Samantha<br>Profesora de Educación Física</p>
+                    </div>
+
+                    <div class="contacto-item">
+                        <span class="contacto-label">📱 Teléfono:</span>
+                        <p>
+                            <a href="tel:+543786463985" style="color: var(--secondary-color); text-decoration: none;">
+                                (+54) 3786 463985
+                            </a>
+                        </p>
+                    </div>
+
+                    <div class="contacto-item">
+                        <span class="contacto-label">📍 Dirección:</span>
+                        <p>Calle Libertador casi Buenos Aires<br>Corrientes, Argentina</p>
+                    </div>
+
+                    <div class="contacto-item">
+                        <span class="contacto-label">⏰ Horarios:</span>
+                        <p>Lunes a Viernes: 6:00 AM - 9:00 PM<br>Sábados: 8:00 AM - 2:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="mapa">
+                    <iframe 
+                        width="100%" 
+                        height="400" 
+                        frameborder="0" 
+                        style="border:0; border-radius: 10px;" 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3373.5569999999998!2d-55.5009!3d-27.4711!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94f7c8f8f8f8f8f9%3A0x1234567890!2sCalle%20Libertador%20y%20Buenos%20Aires%2C%20Corrientes!5e0!3m2!1ses!2sar!4v1234567890"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Esparta FTC. Todos los derechos reservados.</p>
+        <p>Clases Personalizadas - Profe Sam</p>
+    </footer>
+
+    <script>
+        // Navegación
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('open');
+        }
+
+        function mostrarSeccion(id) {
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+            document.getElementById('navMenu')?.classList.remove('open');
+            window.scrollTo(0, 0);
+        }
+
+        // Enviar formulario
+        async function enviarFormulario(event) {
+            event.preventDefault();
+
+            const formData = {
+                nombre: document.getElementById('nombre').value,
+                dni: document.getElementById('dni').value,
+                email: document.getElementById('email').value,
+                telefono: document.getElementById('telefono').value,
+                objetivo: document.getElementById('objetivo').value,
+                dias_semana: document.getElementById('dias_semana').value,
+                lesiones: document.getElementById('lesiones').value,
+                experiencia: document.getElementById('experiencia').value,
+                tipo_entrenamiento: document.getElementById('tipo_entrenamiento').value,
+                condiciones_medicas: document.getElementById('condiciones_medicas').value,
+                actividad_diaria: document.getElementById('actividad_diaria').value,
+                disponibilidad: document.getElementById('disponibilidad').value,
+                resultados_3meses: document.getElementById('resultados_3meses').value,
+                dificultades: document.getElementById('dificultades').value,
+                preferencias_alimentarias: document.getElementById('preferencias_alimentarias').value,
+                motivacion: document.getElementById('motivacion').value
+            };
+
+            try {
+                const response = await fetch('/api/respuestas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // Mostrar mensaje de éxito
+                    document.getElementById('successMessage').classList.add('show');
+                    
+                    // Limpiar formulario
+                    document.getElementById('formularioEvaluacion').reset();
+                    
+                    // Ocultar mensaje después de 5 segundos
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.remove('show');
+                    }, 5000);
+                } else {
+                    alert('Error al enviar el formulario: ' + (result.error || 'Error desconocido'));
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error de conexión. Asegúrate que el servidor esté ejecutándose');
+            }
+        }
+    </script>
+</body>
+</html>
